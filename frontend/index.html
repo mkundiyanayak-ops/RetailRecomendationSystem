@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Fashion AI - Explainable 5-Agent Retail Recommendation</title>
+  <meta name="description" content="Explainable AI Retail Recommendation system powered by 5-Agent LangGraph architecture and Amazon Fashion catalog.">
+  
+  <!-- Modern Luxury Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow effects -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- ==================== LUXURY CENTERED AUTHENTICATION GATEWAY ==================== -->
+  <div id="auth-gateway-screen" class="auth-gateway-container">
+    <div class="auth-luxury-card glass-panel">
+      
+      <!-- Card Top Controls -->
+      <div class="auth-card-top-bar">
+        <div class="auth-badge-pill">
+          <span class="pulse-dot"></span>
+          <span>Amazon Fashion AI</span>
+        </div>
+        <button id="auth-theme-toggle-btn" class="theme-toggle-btn small-toggle" title="Toggle Light / Dark Mode" type="button" aria-label="Toggle Theme">
+          <svg class="theme-icon-sun hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <!-- Brand Header -->
+      <div class="auth-header-section">
+        <div class="auth-brand-logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="jewel-sparkle">✦</span>
+        </div>
+        <h1 id="auth-form-title" class="auth-main-title">Welcome to Smart Style</h1>
+        <p id="auth-form-subtitle" class="auth-main-subtext">Personalized AI fashion intelligence, outfit recommendations, and verified apparel specifications.</p>
+      </div>
+
+      <!-- Segmented Mode Switcher -->
+      <div class="auth-segmented-switch" role="tablist">
+        <button id="gateway-tab-login" class="auth-segment-btn active" data-mode="login" type="button" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button id="gateway-tab-register" class="auth-segment-btn" data-mode="register" type="button" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Auth Notification Alert Box -->
+      <div id="gateway-error-alert" class="auth-alert-box error hidden" role="alert">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="gateway-error-msg">Error details</span>
+      </div>
+
+      <!-- ================= SIGN IN FORM ================= -->
+      <form id="gateway-login-form" class="auth-form-container" autocomplete="on">
+        <div class="form-group">
+          <label for="gateway-login-email">Email or Username</label>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input 
+              type="text" 
+              id="gateway-login-email" 
+              class="form-input with-icon" 
+              placeholder="e.g. shopper@amazonfashion.ai or Username" 
+              required 
+              autocomplete="username"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="gateway-login-password">Password</label>
+            <button type="button" id="auth-fill-demo-link" class="subtle-link-btn" title="Fill with demo credentials">
+              Fill Demo Login
+            </button>
+          </div>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input 
+              type="password" 
+              id="gateway-login-password" 
+              class="form-input with-icon with-toggle" 
+              placeholder="••••••••" 
+              required 
+              autocomplete="current-password"
+            >
+            <button type="button" class="password-toggle-btn" data-target="gateway-login-password" title="Show or hide password" aria-label="Show password">
+              <svg class="eye-open-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed-icon hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="gateway-login-submit-btn" class="auth-submit-btn primary-action-btn">
+          <span id="gateway-login-btn-text">Sign In to Wardrobe ➔</span>
+        </button>
+
+        <!-- Instant Demo Access Divider -->
+        <div class="auth-divider">
+          <span>OR EXPLORE INSTANTLY</span>
+        </div>
+
+        <!-- One-Click Instant Guest Access -->
+        <button type="button" id="gateway-demo-btn" class="auth-guest-demo-btn">
+          <span class="guest-demo-icon">⚡</span>
+          <div class="guest-demo-text">
+            <strong>Instant Guest Demo Access</strong>
+            <span>One click • 50,000+ items • No password needed</span>
+          </div>
+        </button>
+
+        <p class="auth-footer-prompt">
+          New to Amazon Fashion AI? <a href="#" id="gateway-switch-to-register">Create an account</a>
+        </p>
+      </form>
+
+      <!-- ================= CREATE ACCOUNT FORM ================= -->
+      <form id="gateway-register-form" class="auth-form-container hidden" autocomplete="on">
+        <div class="form-group">
+          <label for="gateway-register-name">Full Name</label>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input 
+              type="text" 
+              id="gateway-register-name" 
+              class="form-input with-icon" 
+              placeholder="e.g. Maya Sharma" 
+              required 
+              autocomplete="name"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gateway-register-email">Email Address</label>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input 
+              type="email" 
+              id="gateway-register-email" 
+              class="form-input with-icon" 
+              placeholder="you@example.com" 
+              required 
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gateway-register-password">Password (at least 6 characters)</label>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input 
+              type="password" 
+              id="gateway-register-password" 
+              class="form-input with-icon with-toggle" 
+              placeholder="Minimum 6 characters" 
+              minlength="6" 
+              required 
+              autocomplete="new-password"
+            >
+            <button type="button" class="password-toggle-btn" data-target="gateway-register-password" title="Show or hide password" aria-label="Show password">
+              <svg class="eye-open-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed-icon hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="gateway-register-confirm-password">Confirm Password</label>
+          <div class="input-with-icon-wrap">
+            <svg class="input-svg-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input 
+              type="password" 
+              id="gateway-register-confirm-password" 
+              class="form-input with-icon with-toggle" 
+              placeholder="Confirm your password" 
+              minlength="6" 
+              required 
+              autocomplete="new-password"
+            >
+            <button type="button" class="password-toggle-btn" data-target="gateway-register-confirm-password" title="Show or hide password" aria-label="Show password">
+              <svg class="eye-open-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed-icon hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="gateway-register-submit-btn" class="auth-submit-btn primary-action-btn">
+          <span id="gateway-register-btn-text">Create Account &amp; Start ➔</span>
+        </button>
+
+        <p class="auth-footer-prompt">
+          Already have an account? <a href="#" id="gateway-switch-to-login">Sign in here</a>
+        </p>
+      </form>
+
+      <!-- Trust Badges Strip -->
+      <div class="auth-trust-strip">
+        <span>✦ 50,000+ Real Items</span>
+        <span>•</span>
+        <span>✦ Zero Hallucination</span>
+        <span>•</span>
+        <span>✦ 5-Agent LangGraph</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- App Wrapper (Hidden until authenticated) -->
+  <div id="app-root" class="app-container hidden">
+    
+    <!-- Header / Navigation -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-badge">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="logo-sparkle">✦</span>
+        </div>
+        <div class="brand-title">
+          <h1>Amazon Fashion <span class="gradient-text">Agentic AI</span></h1>
+          <span class="version-tag">5-Agent XAI Architecture</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button id="tab-btn-recommend" class="tab-btn active" data-tab="tab-recommend" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Recommendations
+        </button>
+        <button id="tab-btn-history" class="tab-btn" data-tab="tab-history" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Search History
+        </button>
+        <button id="tab-btn-catalog" class="tab-btn" data-tab="tab-catalog" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Catalog Explorer
+        </button>
+        <button id="tab-btn-chat" class="tab-btn" data-tab="tab-chat" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Conversational Stylist
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+          <svg id="theme-icon-sun" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Wishlist / Saved Items Drawer Toggle -->
+        <button id="wishlist-toggle-btn" class="wishlist-toggle-btn" title="View Saved Wardrobe Items">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Saved</span>
+          <span id="wishlist-count" class="wishlist-count-badge">0</span>
+        </button>
+
+        <!-- User Authentication State Controls -->
+        <div id="auth-header-controls" class="auth-header-controls">
+          <div id="auth-logged-in" class="auth-user-wrap">
+            <button id="user-profile-btn" class="user-profile-badge" title="View Profile">
+              <span class="user-avatar-icon">👤</span>
+              <span id="header-user-name" class="user-display-name">My Account</span>
+            </button>
+            <button id="header-logout-btn" class="auth-header-btn logout-btn" title="Sign Out">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Panels -->
+    <main class="main-content">
+      
+      <!-- TAB 1: RECOMMENDATION & XAI -->
+      <section id="tab-recommend" class="tab-pane active" role="tabpanel">
+        
+        <!-- Omnibar Search Box -->
+        <div class="search-hero">
+          <h2 class="hero-heading">What are you looking for today?</h2>
+          <p class="hero-subheading">Natural language constraints, occasion matching, and zero-hallucination explainable recommendations grounded in 50,000+ Amazon Fashion items.</p>
+          
+          <!-- Quick Department Pills -->
+          <div class="dept-pills-bar">
+            <button type="button" class="dept-pill-btn active" data-dept="">All Departments</button>
+            <button type="button" class="dept-pill-btn" data-dept="Men">Men</button>
+            <button type="button" class="dept-pill-btn" data-dept="Women">Women</button>
+            <button type="button" class="dept-pill-btn" data-dept="Kids">Kids</button>
+          </div>
+
+          <form id="recommend-form" class="search-form" onsubmit="return false;">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input 
+                type="text" 
+                id="query-input" 
+                class="search-input" 
+                placeholder="Type query: e.g. 'show me shoes' (1 agent) or 'best running shoes for marathon under ₹5k' (5 agents)..."
+                value=""
+                autocomplete="off"
+              >
+              <div id="router-preview-pill" class="router-preview-pill fast hidden" title="Real-time Cascading Router Prediction">
+                <span class="preview-dot"></span>
+                <span id="router-preview-text">Fast Path (1 Agent)</span>
+              </div>
+              <button type="button" id="upload-image-btn" class="icon-action-btn" title="Upload Image for Multimodal Visual Search">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </button>
+              <input type="file" id="image-file-input" accept="image/*" style="display: none;">
+              <button type="submit" id="submit-recommend-btn" class="search-submit-btn">
+                <span id="submit-btn-label">Run Query</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Image Preview Chip (if selected) -->
+          <div id="image-preview-chip" class="image-preview-container hidden">
+            <img id="image-preview-thumb" src="" alt="Query context image">
+            <span id="image-preview-name">image.jpg</span>
+            <button id="remove-image-btn" class="chip-close-btn" title="Remove image">&times;</button>
+          </div>
+
+          <!-- Quick Query Preset Chips categorized by Cascading Route -->
+          <div class="preset-chips-segmented">
+            <div class="preset-group">
+              <span class="preset-group-badge fast-badge">⚡ Simple (1 Agent Fast Path):</span>
+              <button class="chip-btn fast-chip" data-query="show me shoes">"show me shoes"</button>
+              <button class="chip-btn fast-chip" data-query="browse casual shirts">"browse casual shirts"</button>
+              <button class="chip-btn fast-chip" data-query="find summer dresses">"find summer dresses"</button>
+            </div>
+            <div class="preset-group">
+              <span class="preset-group-badge full-badge">🧠 Complex (5 Agents Full Path):</span>
+              <button class="chip-btn full-chip" data-query="best running shoes for marathon under ₹5k">"best running shoes for marathon under ₹5k"</button>
+              <button class="chip-btn full-chip" data-query="compare cotton shirts under 1500 for office">"compare cotton shirts &lt; ₹1,500"</button>
+              <button class="chip-btn full-chip" data-query="women's wide leg casual flowy palazzo lounge pants with pockets under 1500 inr">"wide leg palazzo pants &lt; ₹1,500"</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sequential Active Agent Execution Tracker (Displays ONLY the agent currently working) -->
+        <div id="pipeline-dag-tracker" class="pipeline-tracker-card active-agent-card hidden">
+          <div class="active-agent-header">
+            <div class="active-agent-step-info">
+              <span id="active-agent-step-badge" class="agent-step-badge">Step 1 of 5</span>
+              <span id="pipeline-route-pill" class="route-pill-badge fast">Multi-Agent Workflow</span>
+            </div>
+            <div id="active-agent-status-badge" class="agent-status-badge working">
+              <span class="pulsing-radar"></span>
+              <span id="active-agent-status-text">Working</span>
+            </div>
+          </div>
+
+          <div class="active-agent-body">
+            <div class="active-agent-avatar">
+              <span id="active-agent-icon">⚡</span>
+            </div>
+            <div class="active-agent-details">
+              <h3 id="active-agent-name" class="active-agent-title">Product Retrieval Agent</h3>
+              <p id="active-agent-task" class="active-agent-desc">Finding products that match your requirements...</p>
+            </div>
+          </div>
+
+          <div class="active-agent-progress-row">
+            <div class="progress-track">
+              <div id="active-agent-progress-bar" class="progress-fill-bar" style="width: 25%;"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="active-agent-metric">Active</span>
+              <span id="pipeline-live-timer" class="live-timer-badge">0.00s</span>
+            </div>
+          </div>
+
+          <!-- Workflow Completion Banner (Shown once all agents finish) -->
+          <div id="agent-complete-banner" class="workflow-ready-banner hidden">
+            <span class="ready-check-icon">✓</span>
+            <div>
+              <h4 class="ready-title">Your product recommendations are ready!</h4>
+              <p class="ready-subtitle">Evaluated and grounded against verified catalog specifications.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation Output View -->
+        <div id="recommendation-results-container" class="results-container">
+          
+          <!-- Placeholder State (Before run - NO agent flow shown) -->
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon-wrap">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>Ready to Recommend Grounded Fashion</h3>
+            <p>Type a fashion query or select a preset chip above. The <strong>Cascading Router</strong> will automatically predict query complexity and execute either 1 Agent (Fast Path) or all 5 Agents (Full Path).</p>
+          </div>
+
+          <!-- Cascading Router Decision Panel (Rendered dynamically) -->
+          <div id="router-decision-panel" class="router-decision-card glass-panel hidden">
+            <div class="router-card-header">
+              <div class="router-badge-group">
+                <span id="router-card-route-pill" class="route-badge-pill fast">⚡ FAST PATH (1 Agent)</span>
+                <span id="router-card-confidence" class="confidence-tag">95% Confidence</span>
+              </div>
+              <div class="router-complexity-group">
+                <span class="complexity-label">Query Complexity:</span>
+                <div class="complexity-track">
+                  <div id="router-complexity-bar" class="complexity-fill-bar" style="width: 10%;"></div>
+                </div>
+                <span id="router-complexity-val" class="complexity-val">0.10</span>
+              </div>
+            </div>
+            <div class="router-card-body">
+              <p id="router-card-reason" class="router-reason-text">Cascading Router classification</p>
+              <div class="router-meta-row">
+                <div class="router-meta-col">
+                  <span class="meta-label">Detected Signals:</span>
+                  <div id="router-signals-chips" class="signals-chips-wrap"></div>
+                </div>
+                <div class="router-meta-col">
+                  <span class="meta-label">Executed Path:</span>
+                  <div id="router-agents-chips" class="agents-chips-wrap"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Department Availability Banner -->
+          <div id="dept-adapted-banner" class="dept-adapted-banner hidden"></div>
+
+          <!-- Product Unavailable / No Results Panel -->
+          <div id="no-results-panel" class="no-results-panel hidden">
+            <div class="no-results-header">
+              <div class="no-results-icon-wrap" id="no-results-icon-wrap">
+                <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </div>
+              <div class="no-results-meta">
+                <span class="no-results-badge" id="no-results-badge">PRODUCT NOT AVAILABLE</span>
+                <h3 class="no-results-title" id="no-results-title">No Matching Products Found</h3>
+              </div>
+            </div>
+            <p class="no-results-msg" id="no-results-msg">I couldn't find any products in the requested category within the available Amazon Fashion catalog.</p>
+            <div id="no-results-unmatched-wrap" class="no-results-unmatched-wrap hidden">
+              <span class="unmatched-label">Unmatched Criteria:</span>
+              <div id="no-results-unmatched-pills" class="no-results-pills"></div>
+            </div>
+            <div class="no-results-suggestions-box">
+              <h4 class="suggestions-heading">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                Available Amazon Fashion Categories:
+              </h4>
+              <div id="no-results-suggestions-btns" class="suggestions-btns-grid"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Output Card (Rendered on success) -->
+          <div id="recommendation-output" class="recommendation-grid hidden">
+            
+            <!-- LEFT: Top Pick Hero Card -->
+            <div class="top-pick-card glass-panel" id="main-top-pick-card">
+              <div class="top-pick-badge" id="top-pick-badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span id="top-pick-badge-text">TOP RECOMMENDATION</span>
+              </div>
+
+              <div class="product-showcase">
+                <div class="product-media-wrap" id="top-product-media-wrap" title="Click to view high-res image">
+                  <img id="top-product-img" class="product-hero-img" src="" alt="Top Recommendation Image" loading="lazy">
+                  <div class="media-zoom-hint">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    <span>Zoom</span>
+                  </div>
+                  <div class="media-overlay">
+                    <span id="top-product-category-tag" class="overlay-tag">Tops & Shirts</span>
+                    <span id="top-product-dept-tag" class="overlay-tag dept">Men</span>
+                  </div>
+                </div>
+
+                <div class="product-details">
+                  <span id="top-product-brand" class="product-brand-name">Brand</span>
+                  <h3 id="top-product-title" class="product-title">Product Title</h3>
+                  
+                  <div class="product-meta-row">
+                    <div class="price-display">
+                      <span class="currency">₹</span>
+                      <span id="top-product-price" class="price-val">0.00</span>
+                    </div>
+                    <div class="rating-display">
+                      <div class="stars-wrap">
+                        <span id="top-product-stars" class="stars-text">★ 4.5</span>
+                      </div>
+                      <span id="top-product-reviews-cnt" class="reviews-count">(384 verified reviews)</span>
+                    </div>
+                  </div>
+
+                  <!-- Grounded Final Verdict Box -->
+                  <div class="verdict-box">
+                    <div class="verdict-header">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <h4>Zero-Hallucination XAI Verdict</h4>
+                    </div>
+                    <p id="top-product-verdict" class="verdict-text"></p>
+                  </div>
+
+                  <!-- Action Buttons -->
+                  <div class="card-actions">
+                    <a id="top-product-link" class="action-btn primary-btn" href="#" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                      Verify on Amazon
+                    </a>
+                    <button type="button" id="top-product-save-btn" class="action-btn secondary-btn">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      Save to Wishlist
+                    </button>
+                    <button type="button" id="top-product-chat-btn" class="action-btn secondary-btn" title="Ask Alexa about this product">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      Ask Alexa
+                    </button>
+                    <button type="button" id="copy-summary-btn" class="action-btn secondary-btn" title="Copy recommendation summary">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      Copy
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Evidence Checklist Section -->
+              <div class="evidence-checklist-section">
+                <h4 class="section-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Grounded Evidence Checklist (Selection Rationale)
+                </h4>
+                <div id="evidence-items-list" class="evidence-list">
+                  <!-- Evidence Items injected by JS -->
+                </div>
+              </div>
+
+              <!-- Confirmed vs Unverified Attributes Display (Requirement 6) -->
+              <div class="attributes-validation-card">
+                <h4 class="section-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  Attribute Verification & Grounding
+                </h4>
+                
+                <div class="attributes-split-grid">
+                  <!-- Confirmed Attributes -->
+                  <div class="attr-group-box confirmed-group">
+                    <div class="attr-group-header">
+                      <span class="attr-badge verified">✓ Confirmed from Catalog Specs</span>
+                    </div>
+                    <div id="confirmed-attributes-list" class="attr-tags-list">
+                      <!-- Injected by JS -->
+                    </div>
+                  </div>
+
+                  <!-- Unverified / Unknown Attributes -->
+                  <div class="attr-group-box unverified-group">
+                    <div class="attr-group-header">
+                      <span class="attr-badge unverified">ℹ Unverified / Unknown in Catalog</span>
+                    </div>
+                    <div id="unverified-attributes-list" class="attr-tags-list">
+                      <!-- Injected by JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- RIGHT: Alternatives Comparison & Citations -->
+            <div class="side-analysis-column">
+              
+              <!-- Alternatives Comparison Matrix -->
+              <div class="alternatives-card glass-panel">
+                <div class="card-header-row">
+                  <h4>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    Comparison with Alternatives
+                  </h4>
+                  <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span id="alternatives-count-badge" class="count-badge">3 options</span>
+                    <button type="button" id="open-comparison-modal-btn" class="action-btn secondary-btn" style="padding: 0.25rem 0.6rem; font-size: 0.74rem;">
+                      Full Table ↗
+                    </button>
+                  </div>
+                </div>
+                
+                <div id="alternatives-list" class="alternatives-list">
+                  <!-- Alternatives injected by JS -->
+                </div>
+              </div>
+
+              <!-- Verifiable Citations Drawer -->
+              <div class="citations-card glass-panel">
+                <div class="card-header-row">
+                  <h4>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Grounded Citations & Verification Sources
+                  </h4>
+                </div>
+                <div id="citations-list" class="citations-list">
+                  <!-- Citations injected by JS -->
+                </div>
+              </div>
+
+              <!-- Observability Footer -->
+              <div class="trace-hud-card glass-panel">
+                <div class="hud-row">
+                  <span class="hud-label">Trace ID:</span>
+                  <code id="trace-id-val" class="trace-code">--</code>
+                </div>
+                <div class="hud-row">
+                  <span class="hud-label">Execution Latency:</span>
+                  <span id="pipeline-latency-val" class="hud-stat">-- ms</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB 2: CONVERSATIONAL STYLIST (AMAZON ALEXA FASHION AI) -->
+      <section id="tab-chat" class="tab-pane" role="tabpanel">
+        <div class="chat-layout glass-panel">
+          <div class="chat-header">
+            <div class="chat-header-info">
+              <div class="chat-avatar-wrapper">
+                <div class="chat-avatar alexa-avatar">
+                  <div class="alexa-glow-ring"></div>
+                  <span class="alexa-icon">◎</span>
+                </div>
+                <span class="avatar-status-dot" title="Alexa is Online"></span>
+              </div>
+              <div class="chat-stylist-meta">
+                <div class="stylist-title-row">
+                  <h3>Amazon Alexa Fashion AI</h3>
+                  <span class="stylist-badge alexa-badge">Rufus & Alexa Intelligence</span>
+                  <span class="stylist-verified-pill">✓ Grounded in Amazon Catalog</span>
+                </div>
+                <span class="chat-status">Natural voice-like shopping assistant • Real customer review synthesis • Zero hallucination</span>
+              </div>
+            </div>
+            <div class="chat-header-actions">
+              <!-- Voice Speak Toggle -->
+              <button id="voice-speak-toggle" class="voice-speak-toggle" title="Toggle Alexa Voice Reading">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Read Aloud</span>
+              </button>
+              <!-- Reset Session -->
+              <button id="clear-chat-btn" class="icon-action-btn" title="Reset Session / Ask New Request">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-messages-container" class="chat-messages">
+            <div class="chat-bubble bot-bubble welcome-bubble">
+              <div class="bubble-sender-row">
+                <span class="sender-name alexa-name">Amazon Alexa Fashion AI</span>
+                <span class="bubble-time">Just now</span>
+              </div>
+              <div class="bubble-content">
+                <p>Hello! I am your <strong>Amazon Alexa Fashion Stylist</strong>. Powered by Amazon Rufus shopping intelligence and 5-agent XAI, I find verified clothing items, analyze customer reviews, and give you honest fit and sizing recommendations with real product imagery.</p>
+                <div class="welcome-guide-chips">
+                  <span class="guide-chip">📸 Verified Product Imagery</span>
+                  <span class="guide-chip">⭐ Grounded Customer Reviews</span>
+                  <span class="guide-chip">🛒 Direct Amazon Store Links</span>
+                  <span class="guide-chip">⚖️ Side-by-Side Trade-offs</span>
+                </div>
+                <p style="margin-top: 0.6rem; font-size: 0.88rem; color: var(--text-secondary);">Ask me anything: <em>"Alexa, find cotton t-shirts under ₹999 for Men"</em> or <em>"Show me flowy palazzo pants"</em>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-suggestions-bar">
+            <button class="chat-suggest-btn" data-msg="Alexa, show me casual cotton t-shirts under ₹999 for Men">🔵 "Alexa, cotton t-shirts under ₹999 for Men"</button>
+            <button class="chat-suggest-btn" data-msg="Alexa, show me women's wide leg casual flowy palazzo lounge pants with pockets under ₹1,499">🔵 "Alexa, wide leg palazzo lounge pants"</button>
+            <button class="chat-suggest-btn" data-msg="Alexa, find comfortable sports running shoes under ₹2,999">🔵 "Alexa, sports sneakers under ₹2,999"</button>
+            <button class="chat-suggest-btn" data-msg="Alexa, what do verified customer reviews say about sizing and comfort?">⭐ "Alexa, review sizing & comfort"</button>
+            <button class="chat-suggest-btn" data-msg="Alexa, compare the top pick with alternative 1 in detail">⚖️ "Alexa, compare with alternative"</button>
+          </div>
+
+          <!-- Image Attachment Preview Bar -->
+          <div id="chat-image-preview-bar" class="chat-image-preview-bar hidden">
+            <div class="chat-preview-card">
+              <div class="chat-preview-thumb-wrap">
+                <img id="chat-preview-img" class="chat-preview-thumb" src="" alt="Selected fashion item">
+              </div>
+              <div class="chat-preview-info">
+                <span id="chat-preview-filename" class="chat-preview-name">image.jpg</span>
+                <span id="chat-preview-filesize" class="chat-preview-size">0 KB</span>
+              </div>
+              <div class="chat-preview-actions">
+                <button type="button" id="chat-replace-img-btn" class="chat-preview-btn chat-replace-btn" title="Replace selected image">
+                  <span>🔄 Replace</span>
+                </button>
+                <button type="button" id="chat-remove-img-btn" class="chat-preview-btn chat-remove-btn" title="Remove image">
+                  <span>✕</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-input-form" onsubmit="return false;">
+            <div class="chat-input-capsule">
+              <span class="chat-input-icon">◎</span>
+              <input 
+                type="text" 
+                id="chat-input-field" 
+                class="chat-input" 
+                placeholder="Ask Alexa: 'Recommend breathable shirts for Men' or attach an image to search..." 
+                autocomplete="off"
+              >
+              <!-- Image Attachment Button -->
+              <button type="button" id="chat-attach-btn" class="chat-attach-button" title="Attach fashion image for visual search (JPG, PNG, WebP up to 10MB)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </button>
+              <input type="file" id="chat-file-input" accept="image/jpeg,image/png,image/webp,image/jpg" style="display: none;">
+              <!-- Speech Recognition Microphone Button -->
+              <button type="button" id="chat-mic-btn" class="chat-mic-button" title="Speak to Alexa">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+            </div>
+            <button type="submit" id="chat-send-btn" class="chat-send-button" title="Send request to Alexa">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: CATALOG EXPLORER -->
+      <section id="tab-catalog" class="tab-pane" role="tabpanel">
+        <div class="catalog-layout glass-panel">
+          <div class="catalog-filters-bar">
+            <div class="filter-group">
+              <label for="cat-category-filter">Category</label>
+              <select id="cat-category-filter" class="filter-select">
+                <option value="">All Categories</option>
+                <option value="Tops & Shirts">Tops & Shirts</option>
+                <option value="Pants & Leggings">Pants & Leggings</option>
+                <option value="Dresses & Jumpsuits">Dresses & Jumpsuits</option>
+                <option value="Socks & Hosiery">Socks & Hosiery</option>
+                <option value="Shoes & Footwear">Shoes & Footwear</option>
+                <option value="Outerwear & Jackets">Outerwear & Jackets</option>
+                <option value="Underwear & Sleepwear">Underwear & Sleepwear</option>
+                <option value="Jewelry & Watches">Jewelry & Watches</option>
+                <option value="Bags & Luggage">Bags & Luggage</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="cat-dept-filter">Department</label>
+              <select id="cat-dept-filter" class="filter-select">
+                <option value="">All Departments</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Unisex">Unisex</option>
+                <option value="Kids">Kids</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="cat-budget-filter">Max Budget (₹)</label>
+              <input type="number" id="cat-budget-filter" class="filter-input" placeholder="e.g. 1500" min="100" max="10000">
+            </div>
+
+            <div class="filter-group">
+              <label for="cat-sort-filter">Sort By</label>
+              <select id="cat-sort-filter" class="filter-select">
+                <option value="relevance">Recommended (Relevance)</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Customer Rating</option>
+              </select>
+            </div>
+
+            <div class="filter-group search-filter">
+              <label for="cat-search-keyword">Keyword</label>
+              <input type="text" id="cat-search-keyword" class="filter-input" placeholder="e.g. cotton, casual, blue...">
+            </div>
+
+            <button id="cat-apply-btn" class="action-btn primary-btn filter-btn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Filter
+            </button>
+          </div>
+
+          <div id="catalog-results-grid" class="catalog-grid">
+            <!-- Catalog Cards populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SEARCH HISTORY & PREVIOUS RECOMMENDATIONS (Requirement 7) -->
+      <section id="tab-history" class="tab-pane" role="tabpanel">
+        <div class="history-container glass-panel">
+          <div class="history-header-row">
+            <div>
+              <h2 class="history-main-title">Search & Recommendation History</h2>
+              <p class="history-subtitle">View your previous queries, examine saved recommendation explanations, and re-run searches.</p>
+            </div>
+            <div class="history-controls-bar">
+              <button id="refresh-history-btn" class="action-btn secondary-btn" title="Refresh Search History">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <!-- Logged out prompt (if not signed in) -->
+          <div id="history-logged-out-prompt" class="history-auth-prompt">
+            <div class="auth-prompt-badge">🔒 Sign In Required</div>
+            <h3>Personalized Search History</h3>
+            <p>Sign in to save and access your past recommendation queries, product trade-offs, and verified evidence across sessions.</p>
+            <div class="auth-prompt-actions">
+              <button id="history-login-trigger" class="action-btn primary-btn">Sign In to Your Account</button>
+              <button id="history-register-trigger" class="action-btn secondary-btn">Create Free Account</button>
+            </div>
+          </div>
+
+          <!-- Empty State (when logged in but no queries yet) -->
+          <div id="history-empty-state" class="empty-state hidden">
+            <div class="empty-icon-wrap">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>No Search History Recorded Yet</h3>
+            <p>Your shopping queries and explainable recommendations will be automatically saved here.</p>
+            <button id="history-start-search-btn" class="action-btn primary-btn" style="margin-top: 1rem;">
+              Start Recommending
+            </button>
+          </div>
+
+          <!-- History Queries List -->
+          <div id="history-queries-list" class="history-cards-grid">
+            <!-- Dynamically populated by JS from /api/queries -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span>Amazon Fashion Agentic Recommendation Engine</span>
+        <span class="bullet">•</span>
+        <span>Explainable AI Retail Recommendation System</span>
+      </div>
+      <div class="footer-right">
+        <span>Backend API: <code>http://localhost:8000</code></span>
+        <span class="bullet">•</span>
+        <span>API Docs: <code>http://localhost:8000/docs</code></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       GLOBAL MODALS & DRAWERS
+       ========================================================================== -->
+
+  <!-- Wishlist Slide-over Drawer -->
+  <div id="wishlist-drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <div id="wishlist-drawer" class="drawer-panel hidden">
+    <div class="drawer-header">
+      <h3>Saved Wardrobe Items (<span id="drawer-count">0</span>)</h3>
+      <button id="close-wishlist-btn" class="modal-close-btn">&times;</button>
+    </div>
+    <div id="wishlist-items-container" class="drawer-body">
+      <p class="drawer-empty-msg">Your saved items list is empty. Click "Save to Wishlist" on any recommended piece to collect them here.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-total-row">
+        <span>Estimated Total:</span>
+        <span id="drawer-total-price" class="drawer-total-amount">₹0.00</span>
+      </div>
+      <button id="clear-wishlist-btn" class="action-btn secondary-btn" style="width: 100%; justify-content: center;">
+        Clear All Saved Items
+      </button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="image-lightbox-modal" class="modal-backdrop hidden">
+    <div class="modal-content lightbox-modal-content">
+      <button id="close-lightbox-btn" class="modal-close-btn">&times;</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-modal-img" class="lightbox-img" src="" alt="High-Res Product Inspection">
+      </div>
+      <h4 id="lightbox-modal-title" style="color: var(--text-primary); font-size: 1.1rem; margin-bottom: 0.5rem;">Product Inspection</h4>
+      <p id="lightbox-modal-meta" style="color: var(--text-muted); font-size: 0.85rem;"></p>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Matrix Modal -->
+  <div id="comparison-matrix-modal" class="modal-backdrop hidden">
+    <div class="modal-content comparison-modal-content">
+      <button id="close-comp-modal-btn" class="modal-close-btn">&times;</button>
+      <h3 style="font-family: 'Syne', sans-serif; font-size: 1.3rem; margin-bottom: 0.4rem; color: var(--text-primary);">
+        Side-by-Side Apparel Trade-off Matrix
+      </h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">
+        Detailed comparative evaluation formulated by Agent 4 (Tradeoff Evaluator) against all candidates.
+      </p>
+      <div class="comp-table-wrap">
+        <table class="comp-table" id="comparison-modal-table">
+          <!-- Injected by JS -->
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal (Catalog Explorer) -->
+  <div id="quickview-modal" class="modal-backdrop hidden">
+    <div class="modal-content" style="max-width: 650px;">
+      <button id="close-quickview-btn" class="modal-close-btn">&times;</button>
+      <div style="display: grid; grid-template-columns: 180px 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+        <img id="qv-img" src="" alt="" style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-subtle);">
+        <div>
+          <span id="qv-brand" style="color: var(--accent-primary); font-size: 0.8rem; font-weight: 800; text-transform: uppercase;"></span>
+          <h4 id="qv-title" style="color: var(--text-primary); font-size: 1.15rem; font-weight: 700; margin: 0.25rem 0 0.65rem 0;"></h4>
+          <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <span id="qv-price" style="font-size: 1.4rem; font-weight: 800; color: var(--accent-emerald);"></span>
+            <span id="qv-stars" style="font-size: 0.88rem; font-weight: 700; color: var(--accent-amber);"></span>
+          </div>
+          <div id="qv-tags" style="display: flex; gap: 0.4rem; flex-wrap: wrap;"></div>
+        </div>
+      </div>
+      <p id="qv-desc" style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.25rem;"></p>
+      <div style="display: flex; gap: 0.75rem;">
+        <button id="qv-recommend-btn" class="action-btn primary-btn" style="flex: 1; justify-content: center;">
+          Run 5-Agent Recommendation for Similar
+        </button>
+        <button id="qv-chat-btn" class="action-btn secondary-btn" style="flex: 1; justify-content: center;">
+          Ask Alexa Stylist
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== USER PROFILE MODAL ==================== -->
+  <div id="profile-modal" class="modal-backdrop hidden">
+    <div class="modal-content profile-modal-content glass-panel">
+      <div class="profile-header-wrap">
+        <div class="profile-avatar-circle">👤</div>
+        <div>
+          <h3 id="profile-modal-name">User Account</h3>
+          <span id="profile-modal-email" class="profile-email-badge">user@example.com</span>
+        </div>
+        <button id="close-profile-modal-btn" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div class="profile-metrics-grid">
+        <div class="profile-stat-card">
+          <span class="stat-big-val" id="profile-queries-count">0</span>
+          <span class="stat-small-label">Searches Run</span>
+        </div>
+        <div class="profile-stat-card">
+          <span class="stat-big-val" id="profile-recs-count">0</span>
+          <span class="stat-small-label">Saved Recommendations</span>
+        </div>
+      </div>
+
+      <div class="profile-meta-list">
+        <div class="profile-meta-item">
+          <span class="meta-label">Member Since:</span>
+          <span id="profile-created-date" class="meta-val">--</span>
+        </div>
+        <div class="profile-meta-item">
+          <span class="meta-label">Last Active:</span>
+          <span id="profile-last-login" class="meta-val">--</span>
+        </div>
+      </div>
+
+      <div class="profile-actions-footer">
+        <button type="button" id="profile-logout-btn" class="action-btn secondary-btn danger-action">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+        <button type="button" id="profile-done-btn" class="action-btn primary-btn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECOMMENDATION DETAILS MODAL ==================== -->
+  <div id="history-details-modal" class="modal-backdrop hidden">
+    <div class="modal-content history-details-modal-content glass-panel">
+      <div class="history-modal-header">
+        <div>
+          <span class="modal-pretitle">Grounded Recommendation Record</span>
+          <h3 id="history-modal-title">Saved Recommendation</h3>
+          <span id="history-modal-date" class="history-modal-date">--</span>
+        </div>
+        <button id="close-history-modal-btn" class="modal-close-btn">&times;</button>
+      </div>
+
+      <div id="history-modal-body" class="history-modal-body">
+        <!-- Injected dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

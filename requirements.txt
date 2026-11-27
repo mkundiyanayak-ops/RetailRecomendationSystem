@@ -1,0 +1,33 @@
+# Core Multi-Agent Orchestration & Validation
+langgraph>=0.2.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# Vector Database & Embeddings (RAG)
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# LLM Providers (Optional depending on provider used)
+openai>=1.0.0
+requests>=2.28.0
+
+# Web Framework & Database
+fastapi>=0.110.0
+uvicorn>=0.28.0
+sqlalchemy>=2.0.0
+
+# Authentication & Security
+PyJWT>=2.8.0
+bcrypt>=4.0.0
+email-validator>=2.0.0
+
+# Observability & Metrics
+prometheus-client>=0.19.0
+
+# Testing & Utilities
+pytest>=7.0.0
+python-dotenv>=1.0.0
+numpy>=1.24.0
+python-multipart>=0.0.9
+pillow>=10.0.0
+
