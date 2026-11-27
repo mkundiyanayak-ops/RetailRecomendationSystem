@@ -1,5 +1,11 @@
-data/Amazon_Fashion.jsonl
-data/meta_Amazon_Fashion.jsonl
-data/Amazon_Fashion.jsonl
-data/meta_Amazon_Fashion.jsonl
+venv/
+.venv/
 .env
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+data/Amazon_Fashion.jsonl
+data/meta_Amazon_Fashion.jsonl
+
+node_modules/
